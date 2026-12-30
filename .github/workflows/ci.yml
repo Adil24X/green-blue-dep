@@ -1,0 +1,15 @@
+name: blue-green-lab-ci
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -r app/requirements.txt
+      - name: Unit tests
+        working-directory: app
+        run: python -m unittest -v test_app.py
+      - name: Build image
+        run: docker build -t blue-green-lab:ci ./app
